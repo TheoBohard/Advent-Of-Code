@@ -2,6 +2,9 @@
 
 """Day 1: Dusty Shed."""
 
+from math import prod
+from typing import Counter
+from aoc.parse import ints
 from aoc.puzzle import Puzzle
 
 
@@ -11,7 +14,11 @@ class Day01(Puzzle):
     title = "Dusty Shed"
 
     def part_one(self, data: str) -> int | str:
-        raise NotImplementedError("2026 day 1 part 1 is not implemented")
+        values = ints(data)
+        most_common = Counter[int](values).most_common(3)
+        
+        return prod(value for value, _ in most_common)
 
+    
     def part_two(self, data: str) -> int | str:
         raise NotImplementedError("2026 day 1 part 2 is not implemented")
