@@ -21,4 +21,7 @@ class Day01(Puzzle):
 
     
     def part_two(self, data: str) -> int | str:
-        raise NotImplementedError("2026 day 1 part 2 is not implemented")
+        values = ints(data)
+        least_common = Counter[int](values).most_common()[-3:]
+        
+        return prod(value for value, _ in least_common)
