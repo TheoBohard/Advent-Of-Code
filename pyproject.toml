@@ -1,0 +1,27 @@
+# Copyright (c) 2026 Théo Bohard. All rights reserved.
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "advent-of-code"
+version = "2026.0.0"
+description = "Advent of Code."
+authors = [{ name = "Théo Bohard" }]
+readme = "README.md"
+requires-python = ">=3.11"
+
+[project.scripts]
+aoc = "aoc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aoc = [
+    "py.typed",
+    "templates/day/*",
+    "years/*/*/example.txt",
+    "years/*/*/statement.md",
+]
