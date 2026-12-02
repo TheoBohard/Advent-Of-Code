@@ -7,7 +7,6 @@ import unittest
 from aoc.parse import ints
 from aoc.years.y2026.day01.puzzle import Day01
 
-
 EXAMPLE_PREFIX = [57, 57, 55, 57]
 EXAMPLE_LENGTH = 21
 

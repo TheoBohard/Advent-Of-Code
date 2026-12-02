@@ -18,7 +18,9 @@ def discover() -> dict[tuple[int, int], type[Puzzle]]:
             continue
         year_pkg = importlib.import_module(f"aoc.years.{year_module.name}")
         for day_module in pkgutil.iter_modules(year_pkg.__path__):
-            module = importlib.import_module(f"aoc.years.{year_module.name}.{day_module.name}")
+            module = importlib.import_module(
+                f"aoc.years.{year_module.name}.{day_module.name}"
+            )
             for obj in vars(module).values():
                 if not _is_puzzle_class(obj):
                     continue

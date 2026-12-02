@@ -38,7 +38,9 @@ def _parser() -> argparse.ArgumentParser:
     run_cmd.add_argument("year", type=int)
     run_cmd.add_argument("day", type=int)
     run_cmd.add_argument("--part", type=int, choices=(1, 2))
-    run_cmd.add_argument("--example", action="store_true", help="Use the day's example.txt")
+    run_cmd.add_argument(
+        "--example", action="store_true", help="Use the day's example.txt"
+    )
     run_cmd.add_argument("--input", type=Path, help="Read this file instead of inputs/")
     run_cmd.set_defaults(handler=_cmd_run)
 

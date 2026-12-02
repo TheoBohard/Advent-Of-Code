@@ -20,7 +20,9 @@ def input_path(year: int, day: int, root: Path | None = None) -> Path:
     return base / "inputs" / str(year) / f"day{day:02}.txt"
 
 
-def read_input(year: int, day: int, path: Path | None = None, root: Path | None = None) -> str:
+def read_input(
+    year: int, day: int, path: Path | None = None, root: Path | None = None
+) -> str:
     """Read a puzzle input. `path` overrides the usual location."""
     source = path if path is not None else input_path(year, day, root)
     if not source.is_file():

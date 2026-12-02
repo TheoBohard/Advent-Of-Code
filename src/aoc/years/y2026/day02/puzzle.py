@@ -11,7 +11,6 @@ class Day02(Puzzle):
     title = "Fulminating Farmland"
     PATTERN = "roygbv"
 
-
     def part_one(self, data: str) -> int | str:
         position = 0
         total = 0

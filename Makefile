@@ -7,10 +7,15 @@ ARGS ?=
 
 export PYTHONPATH := src
 
-.PHONY: test list run statement new
+.PHONY: test list run statement new format
 
 test:
 	python3 -m unittest discover -s tests -v
+
+format:
+	python3 -m black src tests
+	git add -u -- src tests
+	git diff --cached --quiet -- src tests || git commit -m "Format Python" -- src tests
 
 list:
 	python3 -m aoc list

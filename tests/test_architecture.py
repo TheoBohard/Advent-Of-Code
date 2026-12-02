@@ -89,7 +89,9 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn("Day02", init)
         self.assertTrue((created / "example.txt").is_file())
         self.assertTrue((created / "statement.md").is_file())
-        self.assertIn("Quote \"test\"", (created / "statement.md").read_text(encoding="utf-8"))
+        self.assertIn(
+            'Quote "test"', (created / "statement.md").read_text(encoding="utf-8")
+        )
         self.assertTrue((root / "inputs" / "2026" / ".gitkeep").is_file())
 
     def test_scaffold_refuses_to_overwrite(self) -> None:
